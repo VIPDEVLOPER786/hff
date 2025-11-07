@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="en-US">
+<head itemscope="itemscope" itemtype="http://schema.org/WebSite">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#9a1518" />
+    <title>Get Movie</title>
+    <link href="//www.youtube.com" rel="preconnect dns-prefetch">
+    <link href="//pagead2.googlesyndication.com" rel="preconnect dns-prefetch">
+    <link href="//googleads.g.doubleclick.net" rel="preconnect dns-prefetch">
+    <link href="//ad.doubleclick.net" rel="preconnect dns-prefetch">
+    <link href="//i.ytimg.com" rel="preconnect dns-prefetch">
+    <link href="//www.gstatic.com" rel="preconnect dns-prefetch">
+    <link href="//www.google.com" rel="preconnect dns-prefetch">
+    <link href="//cse.google.com" rel="preconnect dns-prefetch">
+    <link href="//tpc.googlesyndication.com" rel="preconnect dns-prefetch">
+    <link href="//www.google-analytics.com" rel="preconnect dns-prefetch">
+    <link href="//yt3.ggpht.com" rel="preconnect dns-prefetch">
+    <link href="//cdn.jsdelivr.net" rel="preconnect dns-prefetch">
+    <link href="//fonts.gstatic.com" rel="preconnect dns-prefetch">
+    <link href="//adservice.google.com" rel="preconnect dns-prefetch">
+    <link href="//ajax.cloudflare.com" rel="preconnect dns-prefetch">
+    <link href="//www.googletagmanager.com" rel="preconnect dns-prefetch">
+    <link href="//partner.googleadservices.com" rel="preconnect dns-prefetch">
+    <link href="//www.googletagservices.com" rel="preconnect dns-prefetch">
+    <link href="//static.doubleclick.net" rel="preconnect dns-prefetch">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+    <style>
+        @import url("https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css");
+        .navbar-icon-top .navbar-nav .nav-link>.fa {
+            position: relative;
+            width: 36px;
+            font-size: 24px;
+        }
+
+        .navbar-icon-top .navbar-nav .nav-link>.fa>.badge {
+            font-size: 0.75rem;
+            position: absolute;
+            right: 0;
+            font-family: sans-serif;
+        }
+
+        .navbar-icon-top .navbar-nav .nav-link>.fa {
+            top: 3px;
+            line-height: 12px;
+        }
+
+        .navbar-icon-top .navbar-nav .nav-link>.fa>.badge {
+            top: -10px;
+        }
+
+        @media (min-width: 576px) {
+            .navbar-icon-top.navbar-expand-sm .navbar-nav .nav-link {
+                text-align: center;
+                display: table-cell;
+                height: 70px;
+                vertical-align: middle;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+            .navbar-icon-top.navbar-expand-sm .navbar-nav .nav-link>.fa {
+                display: block;
+                width: 48px;
+                margin: 2px auto 4px auto;
+                top: 0;
+                line-height: 24px;
+            }
+            .navbar-icon-top.navbar-expand-sm .navbar-nav .nav-link>.fa>.badge {
+                top: -7px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .navbar-icon-top.navbar-expand-md .navbar-nav .nav-link {
+                text-align: center;
+                display: table-cell;
+                height: 70px;
+                vertical-align: middle;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+            .navbar-icon-top.navbar-expand-md .navbar-nav .nav-link>.fa {
+                display: block;
+                width: 48px;
+                margin: 2px auto 4px auto;
+                top: 0;
+                line-height: 24px;
+            }
+            .navbar-icon-top.navbar-expand-md .navbar-nav .nav-link>.fa>.badge {
+                top: -7px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .navbar-icon-top.navbar-expand-lg .navbar-nav .nav-link {
+                text-align: center;
+                display: table-cell;
+                height: 70px;
+                vertical-align: middle;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+            .navbar-icon-top.navbar-expand-lg .navbar-nav .nav-link>.fa {
+                display: block;
+                width: 48px;
+                margin: 2px auto 4px auto;
+                top: 0;
+                line-height: 24px;
+            }
+            .navbar-icon-top.navbar-expand-lg .navbar-nav .nav-link>.fa>.badge {
+                top: -7px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .navbar-icon-top.navbar-expand-xl .navbar-nav .nav-link {
+                text-align: center;
+                display: table-cell;
+                height: 70px;
+                vertical-align: middle;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+            .navbar-icon-top.navbar-expand-xl .navbar-nav .nav-link>.fa {
+                display: block;
+                width: 48px;
+                margin: 2px auto 4px auto;
+                top: 0;
+                line-height: 24px;
+            }
+            .navbar-icon-top.navbar-expand-xl .navbar-nav .nav-link>.fa>.badge {
+                top: -7px;
+            }
+        }
+
+        body {
+            background-color: #383838;
+        }
+
+        .cont_ads1 {
+            display: block;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: auto !important;
+            opacity: 1%;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .img-drop {
+            width: 100%;
+            background-position: center;
+            background-size: cover;
+            object-fit: cover;
+        }
+
+        .info-bar {
+            padding: 0.3rem;
+            margin: -0.1rem 0 0 0;
+            background-color: #ffffff;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+        }
+
+        .info-word {
+            font-size: 2.85rem;
+            margin-top: 0.2rem;
+            margin-bottom: 0.2rem;
+            transition: 0.5s;
+        }
+
+        .info-word:hover {
+            color: #306a86;
+        }
+
+        .islike {
+            font-size: 1.85rem;
+        }
+
+        .play-btns {
+            font-size: 3rem;
+        }
+
+        .views {
+            font-size: 0.9rem;
+            padding-left: 0.5rem;
+            display: inline;
+            margin: 0;
+        }
+
+        .likes {
+            font-size: 0.9rem;
+            color: #a0903f;
+            margin: 0;
+            display: inline;
+        }
+
+        .likes-col {
+            padding-left: 2rem;
+            text-align: left;
+        }
+
+        .title {
+            padding-left: 1rem;
+            font-size: 2rem;
+        }
+
+        .info-row {
+            padding: 0 0.5rem;
+            text-align: center;
+        }
+
+        .fa,
+        .fas {
+            color: #55556c;
+        }
+
+        .fa-thumbs-up {
+            color: #a0903f;
+        }
+
+        .fa-thumbs-up:hover {
+            color: #877b3b;
+        }
+
+        a:hover {
+            text-decoration: none;
+        }
+
+        @media screen and (min-width: 992px) {
+            .play-btns {
+                font-size: 5rem;
+            }
+            .img-drop {
+                height: 490px;
+            }
+            .h2-rel {
+                font-size: 1.5rem;
+            }
+            .col-lg-2 {
+                padding: 10px 10px 5px 10px;
+                padding-top: 0px;
+            }
+        }
+
+        @media screen and (max-device-width: 992px) {
+            .h2-rel {
+                font-size: 1.3rem;
+            }
+            .img-drop {
+                height: 390px;
+            }
+            .info-row {
+                text-align: left;
+            }
+        }
+
+        @media screen and (max-device-width: 576px) {
+            .img-drop {
+                height: 190px;
+            }
+            .info-word {
+                font-size: 1rem;
+            }
+            .likes,
+            .views {
+                font-size: 0.75rem;
+            }
+            .islike {
+                font-size: 0.7rem;
+            }
+            .title {
+                padding-left: 0rem;
+                font-size: 1.15rem;
+            }
+            .likes-col {
+                padding-left: 1rem;
+                text-align: left;
+            }
+            .info-row {
+                padding: 0 0.2rem;
+            }
+        }
+
+        .isAds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 9%;
+            opacity: 1%;
+            z-index: 2;
+        }
+
+        #isAdsC,
+        #isAdsC2 {
+            max-width: 500px;
+        }
+
+        @media screen and (max-width: 767px) {
+            .isAds,
+            .isAds2 {
+                height: auto;
+                position: relative;
+            }
+            #isAdsC,
+            #isAdsC2 {
+                position: static;
+                top: auto;
+                left: auto;
+                right: auto;
+                opacity: 1;
+                max-width: 500px;
+            }
+        }
+
+        .isAds2 {
+            position: absolute;
+            bottom: 0px;
+            left: 0;
+            width: 100%;
+            height: 9%;
+            opacity: 1%;
+            z-index: 2;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+          <script>
+                if (window.history.replaceState) {
+                    const cleanUrl = window.location.pathname;
+                    window.history.replaceState({}, document.title, cleanUrl);
+                }
+            </script>
+</head>
+<body>
+    <script>
+        history.pushState(null, null, document.URL);
+        window.addEventListener('popstate', () => {
+            window.location.href = window.location.href;
+        });
+    </script>
+
+    <nav class="navbar navbar-icon-top navbar-expand-lg navbar-dark bg-dark" style="border-bottom:3px solid #df6700;">
+        <a class="navbar-brand" href="#"><span class="badge badge-danger">Get Movie</span></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+		<span class="navbar-toggler-icon"></span>
+	</button>
+    </nav>
+
+    <div class="container" style="margin-top:10px;margin-bottom:30px;padding-right:0px;padding-left:0px;">
+
+        <div class="isAds" style="display:block;position:fixed;top:20px;">
+            <div id="isAdsC" style="text-align:center;display:block;max-width:750px;height:100%;overflow:hidden;margin:auto">
+               <iframe srcdoc='
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Roboto, Arial, sans-serif;
+      background: #fff;
+    }
+    .gam-container {
+      width: 336px;
+      height: 280px;
+      position: relative;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      box-sizing: border-box;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .gam-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid #eee;
+      background-color: #f0f0f0;
+    }
+    .click-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 240px;
+      z-index: 10;
+    }
+    .gam-footer {
+      height: 40px;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+    .gam-label {
+      font-size: 10px;
+      color: #5f6368;
+      display: flex;
+      align-items: center;
+    }
+    .gam-label::before {
+      content: "Ad";
+      background: #5f6368;
+      color: #fff;
+      font-size: 9px;
+      padding: 2px 5px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .gam-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gam-btn {
+      background: none;
+      border: none;
+      color: #5f6368;
+      font-size: 10px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .gam-btn:hover {
+      background: rgba(60,64,67,0.1);
+    }
+    .gam-adchoices {
+      width: 14px;
+      height: 14px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="gam-container">
+    <a class="click-layer" href="https://admanager.google.com/" target="_blank" rel="noopener" title="Sponsored Ad"></a>
+    <img class="gam-img" src="https://tpc.googlesyndication.com/daca_images/simgad/17662180176611067233" alt="Advertisement Image">
+    <div class="gam-footer">
+      <span class="gam-label">Google Ad Manager</span>
+      <div class="gam-actions">
+        <button class="gam-btn">Report ad</button>
+        <img class="gam-adchoices" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PHBhdGggZmlsbD0iIzVmNjM2OCIgZD0iTTcuNSAxLjVjLTMuMyAwLTYgMi43LTYgNnMyLjcgNiA2IDYgNi0yLjcgNi02LTIuNy02LTYtNnptMCAxMGMtMi4yIDAtNC0xLjgtNC00czEuOC00IDQtNCA0IDEuOCA0IDQtMS44IDQtNCA0eiIvPjxwYXRoIGZpbGw9IiM1ZjYzNjgiIGQ9Ik03LjUgNC41Yy0xLjcgMC0zIDEuMy0zIDNzMS4zIDMgMyAzIDMtMS4zIDMtMy0xLjMtMy0zLTN6Ii8+PC9zdmc+" alt="AdChoices">
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+' width="336" height="280" frameborder="0" scrolling="no" style="border: none; display: block;"></iframe>
+            </div>
+        </div>
+        <div class="isAds2" style="display:block;position:fixed;top:350px;">
+            <div id="isAdsC2" style="text-align:center;display:block;max-width:750px;height:100%;overflow:hidden;margin:auto">
+                <iframe srcdoc='
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Roboto, Arial, sans-serif;
+      background: #fff;
+    }
+    .gam-container {
+      width: 336px;
+      height: 280px;
+      position: relative;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      box-sizing: border-box;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .gam-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid #eee;
+      background-color: #f0f0f0;
+    }
+    .click-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 240px;
+      z-index: 10;
+    }
+    .gam-footer {
+      height: 40px;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+    .gam-label {
+      font-size: 10px;
+      color: #5f6368;
+      display: flex;
+      align-items: center;
+    }
+    .gam-label::before {
+      content: "Ad";
+      background: #5f6368;
+      color: #fff;
+      font-size: 9px;
+      padding: 2px 5px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .gam-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gam-btn {
+      background: none;
+      border: none;
+      color: #5f6368;
+      font-size: 10px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .gam-btn:hover {
+      background: rgba(60,64,67,0.1);
+    }
+    .gam-adchoices {
+      width: 14px;
+      height: 14px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="gam-container">
+    <a class="click-layer" href="https://admanager.google.com/" target="_blank" rel="noopener" title="Sponsored Ad"></a>
+    <img class="gam-img" src="https://tpc.googlesyndication.com/daca_images/simgad/17662180176611067233" alt="Advertisement Image">
+    <div class="gam-footer">
+      <span class="gam-label">Google Ad Manager</span>
+      <div class="gam-actions">
+        <button class="gam-btn">Report ad</button>
+        <img class="gam-adchoices" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNSAxNSI+PHBhdGggZmlsbD0iIzVmNjM2OCIgZD0iTTcuNSAxLjVjLTMuMyAwLTYgMi43LTYgNnMyLjcgNiA2IDYgNi0yLjcgNi02LTIuNy02LTYtNnptMCAxMGMtMi4yIDAtNC0xLjgtNC00czEuOC00IDQtNCA0IDEuOCA0IDQtMS44IDQtNCA0eiIvPjxwYXRoIGZpbGw9IiM1ZjYzNjgiIGQ9Ik03LjUgNC41Yy0xLjcgMC0zIDEuMy0zIDNzMS4zIDMgMyAzIDMtMS4zIDMtMy0xLjMtMy0zLTN6Ii8+PC9zdmc+" alt="AdChoices">
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+' width="336" height="280" frameborder="0" scrolling="no" style="border: none; display: block;"></iframe>
+            </div>
+        </div>
+        <div style="position:relative;">
+            <div style="position:relative;">
+                <a href="#">
+                <img src="https://openkit.in.net/wp-content/uploads/2025/09/photo_2025-09-13_16-47-58.jpg" class="card-img-top img-fluid img-drop" alt="video thumb">
+            </a>
+                <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.40);"></div>
+                <div style="display:inline-block;position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);">
+                    <i class="fa fa-play play-btns" aria-hidden="true" style="color:#cbcbcb;"></i>
+                </div>
+            </div>
+            <div style="background:#000000;width:100%;">
+                <div class="progress" style="height:0.2rem;">
+                    <div class="progress-bar" role="progressbar" style="width:2%;background-color:#ff0000;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+
+                <div class="btn-group">
+                    <a href="#" class="btn btn"><i class="fa fa-play" aria-hidden="true" style="color:#ffffff;"></i></a>
+                    <a href="#" class="btn btn"><i class="fa fa-volume-up" aria-hidden="true" style="color:#ffffff;"></i></a>
+                    <span style="margin-left:10px;margin-top:8px;font-size:0.85rem;color:#cfcfcf;">00:00 / 26:23</span>
+                </div>
+
+                <div class="btn-group" style="float:right;">
+                    <a href="#" class="btn btn"><i class="fa fa-random" aria-hidden="true" style="color:#ffffff;"></i></a>
+                    <a href="#" class="btn btn"><i class="fa fa-cog" aria-hidden="true" style="color:#ffffff;"></i></a>
+                    <a href="#" class="btn btn"><i class="fa fa-arrows-alt" aria-hidden="true" style="color:#ffffff;"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-bar">
+            <div class="row info-row" style="margin:0px;margin-bottom:10px;">
+                <div class="col-3 col-lg-3">
+                    <p class="info-word"><i class="fa fa-thumbs-o-up"></i> <span class="islike">47.34k</span></p>
+                </div>
+                <div class="col-3 col-lg-3">
+                    <p class="info-word"><i class="fa fa-thumbs-o-down"></i> <span class="islike">1.51k</span></p>
+                </div>
+                <div class="col-2 col-lg-2">
+                    <p class="info-word"><i class="fa fa-indent"></i></p>
+                </div>
+                <div class="col-2 col-lg-2">
+                    <p class="info-word"><i class="fa fa-share-alt"></i></p>
+                </div>
+                <div class="col-2 col-lg-2">
+                    <p class="info-word"><i class="fa fa-flag"></i></p>
+                </div>
+            </div>
+            <div class="row title-row" style="margin:0px;margin-bottom:10px;">
+                <div class="col-12 col-md-9 title-col">
+                    <h1 class="title">Get Movie</h1>
+                </div>
+                <div class="col-12 col-md-6 likes-col">
+                    <span class="badge badge-dark">26 Min</span> &nbsp;
+                    <span class="badge badge-danger">1080p</span> &nbsp;
+                    <span class="badge badge-dark">605.50k views</span> &nbsp;
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="container" style="margin-top:10px;margin-bottom:10px;">
+        <div class="row" style="margin-bottom:10px;">
+            <div class="col-md-12">
+                <div class="card mb-3" style="border:0;background-color:transparent;border-bottom:3px solid #dc3545;">
+                    <h2 class="h2-rel" style="color:#ff8217;font-weight:700;">Download</h2>
+                </div>
+                <div class="card mb-3" style="border:0;background-color:transparent;">
+                    <div class="row" style="">
+
+                        <div class="col-12 col-md-6" style="margin-bottom:20px;">
+                            <div class="card-body" style="position:relative;background:#262626;padding:0.55rem;">
+                                <h2 style="font-size:0.85rem;color:#e3e3e3;margin-top:3px;margin-bottom:5px;"><i class="fa fa-film" aria-hidden="true" style="color:#919191;"></i> Trending Movie Today</h2>
+                                <img src="https://openkit.in.net/wp-content/uploads/2025/09/photo_2025-09-13_16-44-01-2.jpg" class="card-img-top img-fluid" alt="Related Videos">
+                                <div style="position:absolute;top:28px;right:7px;">
+                                    <span class="badge badge-danger" style="border-radius:0;">1080p</span>
+                                </div>
+                                <div class="row" style="margin-top:5px;padding-left:5px;">
+                                    <div class="col-4 col-lg-2" style="color:#e7e7e7;font-size:0.75rem;">
+                                        <i class="fa fa-thumbs-o-up" style="color:#e7e7e7;"></i> <span>207.88k</span>
+                                    </div>
+                                    <div class="col-4 col-lg-2" style="color:#e7e7e7;font-size:0.75rem;">
+                                        <i class="fa fa-thumbs-o-down" style="color:#e7e7e7;"></i> <span>4.96k</span>
+                                    </div>
+                                    <div class="col-4 col-lg-2" style="color:#e7e7e7;font-size:0.75rem;">
+                                        <i class="fa fa-eye" style="color:#e7e7e7;"></i> <span>541.89k</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6" style="margin-bottom:10px;">
+                            <div class="card-body" style="position:relative;background:#262626;padding:0.55rem;">
+                                <h2 style="font-size:0.85rem;color:#e3e3e3;margin-top:3px;margin-bottom:5px;"><i class="fa fa-film" aria-hidden="true" style="color:#919191;"></i> Trending Movie Weekly</h2>
+                                <img src="https://openkit.in.net/wp-content/uploads/2025/09/photo_2025-09-13_16-44-01.jpg" class="card-img-top img-fluid" alt="Related Videos">
+                                <div style="position:absolute;top:28px;right:7px;">
+                                    <span class="badge badge-danger" style="border-radius:0;">1080p</span>
+                                </div>
+                                <div class="row" style="margin-top:5px;padding-left:5px;">
+                                    <div class="col-4 col-lg-2" style="color:#e7e7e7;font-size:0.75rem;">
+                                        <i class="fa fa-thumbs-o-up" style="color:#e7e7e7;"></i> <span>65.83k</span>
+                                    </div>
+                                    <div class="col-4 col-lg-2" style="color:#e7e7e7;font-size:0.75rem;">
+                                        <i class="fa fa-thumbs-o-down" style="color:#e7e7e7;"></i> <span>2.47k</span>
+                                    </div>
+                                    <div class="col-4 col-lg-2" style="color:#e7e7e7;font-size:0.75rem;">
+                                        <i class="fa fa-eye" style="color:#e7e7e7;"></i> <span>759.76k</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top:10px;margin-bottom:30px;">
+        <div class="row" style="margin-bottom:10px;">
+            <div class="col-md-12">
+                <div class="card mb-3" style="border:0;background-color:transparent;border-bottom:3px solid #dc3545;">
+                    <h2 class="h2-rel" style="color:#ff8217;font-weight:700;">Click here to Watch</h2>
+                </div>
+                <div class="card mb-3" style="border:0;background-color:transparent;">
+                    <div class="row" style="">
+                        <div class="col-md-12" style="color:#d9d9d9;">
+                            <p>Bhai sach bolo har naya blogger ya website owner ki pehli wish hoti hai ki "AdSense approval mil jaye, ads lag jaye, paisa aane lage."Lekin problem ye hai ki Google AdSense koi halwai nahi hai jaha sabko rasgulla jese mil jae. AdSense Approval ke liye Website par kya hona chahiye? ye question sabke dimaag me ata hai, aur mai bhi pehle confuse hota tha.</p>
+<p>Aaj tumhe simple me samjhaunga, bina faltu wali badi badi baatein kiye.</p>
+<p>Table of ContentsWhy AdSense Approval itna important hai?AdSense Approval ke liye Website par kya hona chahiye1. High-Quality Content2. Website Design Clean aur Professional3. Important Pages4. Domain aur Age5. Original Images &amp; Media6. No illegal / Restricted Content7. Organic TrafficStep-by-Step Process for ApprovalCommon Mistakes jo Approval Delay karte hainIn Last</p>
+<p>Why AdSense Approval itna important hai?</p>
+<p>AdSense hi wo system hai jo tumhari website par ads dikhata hai aur tumhe uska paisa milta hai. Matlab:</p>
+<p>Tumhara content likhne ka reward</p>
+<p>Passive income ka chance</p>
+<p>Website se paisa kamaane ka simplest way</p>
+<p>Lekin... bina approval, sab zero hai.</p>
+<p>AdSense Approval ke liye Website par kya hona chahiye</p>
+<p>Chalo ab main point pe aate hain. Tumhari website me ye cheezein honi zaroori hain:</p>
+<p>1. High-Quality Content</p>
+<p>Agar tumhara content copy-paste hai, to bhool jao approval.</p>
+<p>Tips:</p>
+<p>Minimum 15 - 20 original articles (800+ words each).</p>
+<p>Language easy aur reader-friendly.</p>
+<p>2. Website Design Clean aur Professional</p>
+<p>Samjho tum ek guest ho aur tumhe ek dirty room dikhaya jaye, kya tum wahaan baithoge?Same Google bhi feel karta hai.</p>
+<p>Tips:</p>
+<p>Responsive theme (mobile friendly).</p>
+<p>Simple navigation (Home, Blog, Contact).</p>
+<p>Fast loading speed.</p>
+<p>3. Important Pages</p>
+<p>Bina in pages ke approval impossible hai:</p>
+<p>About Us</p>
+<p>Contact Us</p>
+<p>Privacy Policy</p>
+<p>Disclaimer</p>
+<p>Terms &amp; Conditions (optional but good)</p>
+<p>Ye pages Google ko dikhate hain ki tum serious ho.</p>
+<p>4. Domain aur Age</p>
+<p>Custom domain (example.com,example.net,example.in) use karo.</p>
+<p>Free domains (blogspot, wix) par approval thoda tough hai.</p>
+<p>Domain 3 - 4 mahine purana ho to aur best hai.</p>
+<p>5. Original Images &amp; Media</p>
+<p>Matlab jo bhi image use karo bo copyright free hona chahiye.</p>
+<p>Use free stock sites (Unsplash, Pexels).</p>
+<p>Ya khud design banao (Canva).</p>
+<p>6. No illegal / Restricted Content</p>
+<p>Agar tumne ye dalate ho bhool jao approval:</p>
+<p>Adult content</p>
+<p>Piracy / Movies / Cracks </p>
+<p>Gambling / Casino</p>
+<p>Drugs, hacking, etc.</p>
+<p>7. Organic Traffic</p>
+<p>Log sochte hain ki "bhai 1000+ traffic chahiye approval ke liye".Truth: Traffic mandatory nahi hai.Google mainly tumhari website ki quality check karta hai.</p>
+<p>Lekin haan, thoda organic traffic hoga to approval chance badh jata hai.</p>
+<p>Step-by-Step Process for Approval</p>
+<p>Domain purchase + Setup WordPress/Custom CMS.</p>
+<p>15–20 unique post likho.</p>
+<p>Necessary pages add karo.</p>
+<p>Website design clean or fast rakho.</p>
+<p>Google Search Console &amp; Analytics setup karo.</p>
+<p>Phir jaake AdSense ke liye apply karo.</p>
+<p>Read Aso : AdSense Approval ke liye Website par kya hona chahiye</p>
+<p>Common Mistakes jo Approval Delay karte hain</p>
+<p>Plagiarism (copy past content)</p>
+<p>Incomplete pages</p>
+<p>Broken links</p>
+<p>Pop-up or 3rd Party ads before AdSense</p>
+<p>Crack themes with errors</p>
+<p>In Last</p>
+<p>ab clear ho gaya hoga ki AdSense Approval ke liye Website par kya hona chahiye.Koi rocket science nahi hota bas thoda patience, original content, aur sahi setup.</p>
+<p>Main guarantee se bolta hoon agar tumne upar diye steps follow kiye, to approval pakka milega.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"e9fe8f3634a1439cb37e916346b8930b","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+        
